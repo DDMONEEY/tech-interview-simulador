@@ -1,55 +1,75 @@
-# 👔 IA Entrevistador: Simulador de Entrevista Técnica (Backend)
+<div align="center">
 
-> **Status:** ✅ Aprovado (Nível Pleno/Sênior)
+# IA Entrevistador: simulador de entrevista técnica (Backend)
 
-Este projeto consiste em um simulador de entrevistas técnicas de alto nível desenvolvido com o **Google AI Studio (Gemini)**. O objetivo foi treinar para vagas de **Engenharia de Software** em grandes empresas de tecnologia (Big Techs).
+**Exercício de engenharia de prompt: uma IA configurada como recrutador técnico para simular uma entrevista de backend, com perguntas sequenciais e feedback ao final.**
 
-## 🤖 O Prompt (System Instruction)
+![Google Gemini](https://img.shields.io/badge/Google_AI_Studio-Gemini-2ee59d?style=flat-square&logo=googlegemini&logoColor=white&labelColor=0b1220)
+![Engenharia de prompt](https://img.shields.io/badge/Engenharia_de_prompt-exercício-2ee59d?style=flat-square&labelColor=0b1220)
 
-Configurei a IA para atuar como um **Tech Recruiter Sênior** exigente, focado em arquitetura de software, escalabilidade e cultura de engenharia.
+</div>
 
-**Regras da Simulação:**
-*   Perguntas sequenciais (uma por vez).
-*   Foco em resolução de problemas complexos (System Design).
-*   Avaliação de Hard Skills e Soft Skills.
+## Sobre
+
+Entrega do desafio "IA Entrevistador". Usei o **Google AI Studio (Gemini)** com uma *system instruction* própria para simular uma entrevista técnica de backend e treinar para processos seletivos de engenharia de software.
+
+Este repositório documenta o prompt, os temas discutidos e as respostas que dei. Não há código: o conteúdo é o registro da simulação.
+
+> Trata-se de uma simulação com IA para estudo. O feedback abaixo foi gerado pelo modelo e não equivale a uma avaliação de um processo seletivo real.
+
+## O prompt (system instruction)
+
+A IA foi configurada para atuar como um **recrutador técnico sênior** exigente, focado em arquitetura de software, escalabilidade e cultura de engenharia.
+
+**Regras da simulação**
+
+- Perguntas sequenciais, uma por vez.
+- Foco em resolução de problemas e *system design*.
+- Avaliação de habilidades técnicas e comportamentais.
+
+## Temas da simulação
+
+### 1. Integridade de dados e concorrência
+
+**Desafio:** como evitar registros duplicados (*race conditions*) em um sistema de sinistros com alto tráfego?
+
+**Minha resposta:** *optimistic locking* (JPA `@Version`) combinado com *idempotency keys* na API e transações ACID com isolamento adequado.
+
+### 2. Gestão de conflitos (comportamental)
+
+**Desafio:** divergência técnica sobre arquitetura (microsserviços vs. monolito).
+
+**Minha resposta:** aplicar o princípio **YAGNI** (*You Aren't Gonna Need It*), defendendo uma arquitetura simples e evolutiva, decidida com base em dados e *trade-offs*, para evitar *over-engineering*.
+
+### 3. System design
+
+**Desafio:** ranking global em tempo real para 50 milhões de usuários com latência abaixo de 50 ms.
+
+**Minha resposta:** **Redis Sorted Sets (ZSET)** para ordenação em memória (operações em O(log N)), com padrão *write-behind* para persistir de forma assíncrona em banco relacional.
+
+## Feedback gerado pela IA
+
+Ao final, o recrutador virtual produziu um relatório. Trecho:
+
+> *"O candidato possui o equilíbrio necessário entre profundidade técnica em Backend e visão sistêmica de produto. Demonstrou resiliência sob pressão (...)"*
+
+Pontos fortes apontados pelo modelo:
+
+- Domínio de conceitos de consistência (ACID, *optimistic locking*).
+- Pragmatismo nas decisões de arquitetura.
+- Resolução de problemas de escala (Redis ZSET).
+
+## Tecnologias abordadas
+
+- Java / Spring Boot (JPA)
+- Redis (cache e estruturas de dados)
+- SQL (transações e *locks*)
+- Engenharia de prompt
 
 ---
 
-## 💬 Destaques da Simulação
+<div align="center">
 
-Durante a entrevista, fui desafiado em cenários reais de alta performance. Abaixo, os principais tópicos abordados e minhas soluções:
+[Quorix Solutions](https://quorix.com.br)
 
-### 1. Integridade de Dados e Concorrência
-**Desafio:** Como evitar duplicidade de registros (race conditions) em um sistema de Sinistros com alto tráfego?
-**Minha Solução:** Implementação de **Optimistic Locking** (JPA @Version) combinado com **Idempotency Keys** na API e isolamento de transações ACID.
-
-### 2. Gestão de Conflitos (Soft Skill)
-**Desafio:** Divergência técnica sobre arquitetura (Microserviços vs Monolito).
-**Minha Solução:** Aplicação do princípio **YAGNI** (You Aren't Gonna Need It), defendendo uma arquitetura simples e evolutiva baseada em dados e trade-offs, evitando *over-engineering*.
-
-### 3. System Design (O Desafio Final)
-**Desafio:** Criar um Ranking Global em Tempo Real para 50 milhões de usuários com latência < 50ms.
-**Minha Solução:** Arquitetura baseada em **Redis Sorted Sets (ZSET)** para ordenação em memória (complexidade O(log N)) com padrão *Write-Behind* para persistência assíncrona em banco relacional.
-
----
-
-## 🏆 Feedback Final da IA
-
-Ao final da sabatina, o Recruiter Virtual gerou o seguinte relatório:
-
-> **VEREDITO: APROVADO**
->
-> *"O candidato possui o equilíbrio necessário entre profundidade técnica em Backend e visão sistêmica de produto. Demonstrou resiliência sob pressão (...) além de dominar tecnologias modernas para problemas de escala global."*
-
-**Pontos Fortes Citados:**
-*   ✅ Domínio Arquitetural (ACID, Optimistic Locking).
-*   ✅ Pragmatismo e Senioridade.
-*   ✅ Resolução de Problemas de Escala (Redis ZSet).
-
----
-
-## 🛠️ Tecnologias Abordadas
-- **Java / Spring Boot**
-- **Redis (Cache & Estruturas de Dados)**
-- **SQL (Transações & Locks)**
-- **Engenharia de Prompts**
+</div>
